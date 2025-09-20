@@ -201,18 +201,63 @@ h1{margin:0 0 12px 0;font-size:22px;letter-spacing:0.2px}
   color:var(--muted);
 }
 
-/* actions */
+/* actions container */
 .todo-actions{display:flex;gap:8px;align-items:center}
+
+/* Improved icon buttons (edit / delete) */
 .icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  padding:6px;
+  border-radius:8px;
   background:transparent;
   border:none;
   cursor:pointer;
-  padding:6px;
-  border-radius:6px;
-  transition: background .12s, transform .08s;
+  font-size:16px;
+  line-height:1;
+  color: var(--muted);                 /* visible default color */
+  transition: background .12s ease, color .12s ease, transform .08s ease, box-shadow .12s;
+  -webkit-tap-highlight-color: transparent;
 }
-.icon-btn:hover{ background:rgba(255,255,255,0.02); transform: translateY(-1px) }
-.icon-btn:active{ transform: translateY(0) }
+
+/* generic hover/focus */
+.icon-btn:hover,
+.icon-btn:focus{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.45);
+}
+
+/* Edit button: slightly blue on hover */
+.icon-btn[title*="Edit"],
+.icon-btn[title^="Edit"] {
+  color: rgba(223,232,255,0.95);       /* slightly bright for visibility */
+}
+.icon-btn[title*="Edit"]:hover,
+.icon-btn[title^="Edit"]:focus {
+  color: var(--accent-strong);
+  background: rgba(59,130,246,0.06);
+}
+
+/* Delete button: keep muted but turn red on hover */
+.icon-btn[title*="Delete"],
+.icon-btn[title^="Delete"] {
+  color: var(--muted);
+}
+.icon-btn[title*="Delete"]:hover,
+.icon-btn[title^="Delete"]:focus {
+  color: var(--danger);
+  background: rgba(251,113,133,0.06);
+  box-shadow: 0 6px 18px rgba(251,113,133,0.06);
+}
+
+/* Small accessibility boost for keyboard users */
+.icon-btn:focus{
+  outline: 3px solid rgba(96,165,250,0.10);
+  outline-offset: 3px;
+}
 
 /* footer */
 .footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:13px}
