@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Todo App — LocalStorage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" aria-labelledby="app-title">
+    <h1 id="app-title">Todo — LocalStorage</h1>
+
+    <section class="new-task">
+      <input id="new-task-input" type="text" placeholder="Add a new task and press Enter..." aria-label="New task" />
+      <button id="add-task-btn" aria-label="Add task">Add</button>
+    </section>
+
+    <nav class="filters" role="tablist" aria-label="Filters">
+      <button data-filter="all" class="filter active" role="tab">All</button>
+      <button data-filter="active" class="filter" role="tab">Active</button>
+      <button data-filter="completed" class="filter" role="tab">Completed</button>
+      <div class="spacer"></div>
+      <button id="clear-completed">Clear completed</button>
+    </nav>
+
+    <section class="todo-list-wrap" aria-live="polite">
+      <ul id="todo-list" role="list" aria-label="Todo list"></ul>
+    </section>
+
+    <footer class="footer">
+      <span id="tasks-count">0 tasks</span>
+      <small>Tip: Drag to reorder • Press <kbd>n</kbd> to focus input</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
